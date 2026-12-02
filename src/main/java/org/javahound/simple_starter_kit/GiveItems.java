@@ -1,4 +1,4 @@
-package eu.lunarlupa.simple_starter_kit;
+package org.javahound.simple_starter_kit;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +16,7 @@ public class GiveItems {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public static void addItems(Player player) {
-        List<?> itemList = KitConf.starterItems.get();
+        List<?> itemList = Config.getStringList();
         LinkedHashMap<String, Integer> itemsToAdd = parseConfig(itemList);
 
         for (Map.Entry<String, Integer> entry : itemsToAdd.entrySet()) {
@@ -48,14 +48,14 @@ public class GiveItems {
         ArrayList<String> test = new ArrayList<>();
         int parsedInt = 0;
 
-        for (int i = 0; i < configList.size(); i++){
-            String[] item = configList.get(i).toString().split(" ");
+        for (Object o : configList) {
+            String[] item = o.toString().split(" ");
 
             if (item.length > 1 && item[1] != null && !item[1].isEmpty()) {
                 try {
-                    parsedInt =  Integer.parseInt(item[1]);
+                    parsedInt = Integer.parseInt(item[1]);
                 } catch (NumberFormatException e) {
-                    LOGGER.atError().log("Could not parse " + configList.get(i) + " as Item Optional<Integer>!");
+                    LOGGER.atError().log("Could not parse " + o + " as Item Optional<Integer>!");
                     LOGGER.atError().log("Please fix your config. Else this item cannot be given to Player!");
                 }
             } else parsedInt = 1;

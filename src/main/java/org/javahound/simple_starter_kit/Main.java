@@ -1,18 +1,18 @@
-package eu.lunarlupa.simple_starter_kit;
+package org.javahound.simple_starter_kit;
 
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
-import net.minecraft.world.entity.EntityType;
+import org.javahound.simple_starter_kit.client.ModConfigScreen;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.attachment.AttachmentType;
-//import net.neoforged.neoforge.event.;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -27,8 +27,6 @@ public class Main {
     public static final String MODID = "simple_starter_kit";
     private static final Logger LOGGER = LogUtils.getLogger();
 
-
-    // Create AttachmentType register and data Supplier
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MODID);
 
@@ -41,13 +39,19 @@ public class Main {
     );
 
 
-    public Main(IEventBus modEventBus, ModContainer modContainer) {
+    public Main(IEventBus modEventBus, ModContainer modContainer, Dist dist) {
         modEventBus.addListener(this::commonSetup);
-
         NeoForge.EVENT_BUS.register(this);
         ATTACHMENT_TYPES.register(modEventBus);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.spec);
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        if (dist.isClient()) {
+            modContainer.registerExtensionPoint(
+                    IConfigScreenFactory.class,
+                    ModConfigScreen::new
+            );
+        }
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -56,7 +60,6 @@ public class Main {
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        // Not used for now, but kept for consistency
     }
 
     @SubscribeEvent
