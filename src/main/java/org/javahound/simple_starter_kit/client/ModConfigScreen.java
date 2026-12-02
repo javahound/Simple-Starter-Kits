@@ -22,8 +22,6 @@ public class ModConfigScreen extends Screen {
     private final List<String> workingList;
     private ConfigListWidget listWidget;
 
-    private static final Logger LOGGER = LogUtils.getLogger();
-
     public ModConfigScreen(ModContainer container, Screen parent) {
         super(Component.translatable("simple_starter_kit.configuration.screenHeader"));
         this.parent = parent;

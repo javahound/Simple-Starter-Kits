@@ -15,8 +15,6 @@ public class Config {
             "minecraft:wooden_pickaxe"
     );
 
-    private static List<String> items;
-
     public static final ModConfigSpec.ConfigValue<List<? extends String>> STRING_ITEMS = BUILDER
             .comment("Set the list of items you want the player to start with",
                      "To set the items to give to the player declare them like this: \"modid:item NUMBER\" eg.",

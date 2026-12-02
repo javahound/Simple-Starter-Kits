@@ -45,7 +45,6 @@ public class GiveItems {
 
     public static LinkedHashMap<String, Integer> parseConfig(List<?> configList) {
         LinkedHashMap<String, Integer> items = new LinkedHashMap<>();
-        ArrayList<String> test = new ArrayList<>();
         int parsedInt = 0;
 
         for (Object o : configList) {
